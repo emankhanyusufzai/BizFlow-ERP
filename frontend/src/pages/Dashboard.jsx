@@ -1,8 +1,23 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import api from '../api'
 
 export default function Dashboard() {
   const navigate = useNavigate()
   const user = JSON.parse(localStorage.getItem('user') || '{}')
+  const [stats, setStats] = useState({
+    products: 0,
+    lowStock: 0,
+    pendingOrders: 0,
+    customers: 0,
+  })
+
+  useEffect(() => {
+    api
+      .get('/stats')
+      .then((res) => setStats(res.data))
+      .catch(() => {})
+  }, [])
 
   const logout = () => {
     localStorage.removeItem('token')
@@ -10,11 +25,11 @@ export default function Dashboard() {
     navigate('/login')
   }
 
-  const stats = [
-    { title: 'Total Products', value: 0 },
-    { title: 'Low-Stock Items', value: 0 },
-    { title: 'Pending Orders', value: 0 },
-    { title: 'Total Customers', value: 0 },
+  const cards = [
+    { title: 'Total Products', value: stats.products },
+    { title: 'Low-Stock Items', value: stats.lowStock },
+    { title: 'Pending Orders', value: stats.pendingOrders },
+    { title: 'Total Customers', value: stats.customers },
   ]
 
   return (
@@ -30,7 +45,7 @@ export default function Dashboard() {
       </div>
 
       <div className="row g-3">
-        {stats.map((s) => (
+        {cards.map((s) => (
           <div className="col-12 col-sm-6 col-lg-3" key={s.title}>
             <div className="card-box text-center">
               <div className="text-muted-2">{s.title}</div>
@@ -42,8 +57,16 @@ export default function Dashboard() {
 
       <div className="card-box mt-4">
         <h5 className="text-teal">Modules</h5>
+        <div className="d-flex flex-wrap gap-2 mb-2">
+          <button
+            className="btn btn-teal"
+            onClick={() => navigate('/inventory')}
+          >
+            Inventory
+          </button>
+        </div>
         <p className="text-muted-2 mb-0">
-          Inventory, Customers, Orders, Production and Reports will be added here.
+          Customers, Orders, Production and Reports will be added here.
         </p>
       </div>
     </div>
