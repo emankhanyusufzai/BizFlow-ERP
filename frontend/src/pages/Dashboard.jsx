@@ -58,15 +58,18 @@ export default function Dashboard() {
       <div className="card-box mt-4">
         <h5 className="text-teal">Modules</h5>
         <div className="d-flex flex-wrap gap-2 mb-2">
-          <button
-            className="btn btn-teal"
-            onClick={() => navigate('/inventory')}
-          >
+          <button className="btn btn-teal" onClick={() => navigate('/inventory')}>
             Inventory
+          </button>
+          <button className="btn btn-teal" onClick={() => navigate('/customers')}>
+            Customers
+          </button>
+          <button className="btn btn-teal" onClick={() => navigate('/orders')}>
+            Orders
           </button>
         </div>
         <p className="text-muted-2 mb-0">
-          Customers, Orders, Production and Reports will be added here.
+          Production and Reports will be added here.
         </p>
       </div>
     </div>
