@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard'
 import Inventory from './pages/Inventory'
 import Customers from './pages/Customers'
 import Orders from './pages/Orders'
+import Production from './pages/Production'
 
 function PrivateRoute({ children }) {
   return localStorage.getItem('token') ? children : <Navigate to="/login" />
@@ -28,6 +29,10 @@ export default function App() {
       <Route
         path="/orders"
         element={<PrivateRoute><Orders /></PrivateRoute>}
+      />
+      <Route
+        path="/production"
+        element={<PrivateRoute><Production /></PrivateRoute>}
       />
       <Route path="*" element={<Navigate to="/login" />} />
     </Routes>
