@@ -67,9 +67,12 @@ export default function Dashboard() {
           <button className="btn btn-teal" onClick={() => navigate('/orders')}>
             Orders
           </button>
+          <button className="btn btn-teal" onClick={() => navigate('/production')}>
+            Production
+          </button>
         </div>
         <p className="text-muted-2 mb-0">
-          Production and Reports will be added here.
+          Reports will be added here.
         </p>
       </div>
     </div>
