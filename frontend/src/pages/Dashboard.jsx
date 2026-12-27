@@ -70,10 +70,10 @@ export default function Dashboard() {
           <button className="btn btn-teal" onClick={() => navigate('/production')}>
             Production
           </button>
+          <button className="btn btn-teal" onClick={() => navigate('/reports')}>
+            Reports
+          </button>
         </div>
-        <p className="text-muted-2 mb-0">
-          Reports will be added here.
-        </p>
       </div>
     </div>
   )
